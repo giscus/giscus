@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { SWRConfig } from 'swr';
 import useSWRInfinite from 'swr/infinite';
 import { cleanParams, fetcher } from '../../lib/fetcher';
@@ -259,15 +259,26 @@ export function useFrontBackDiscussion(
 
   const error = frontError || backError;
   const needsFrontLoading = backData?.discussion?.pageInfo?.hasPreviousPage;
+  const discussionId = backData?.discussion?.id;
+  const shownDiscussionId = useRef<string>();
+  const hasShownDiscussion = !!discussionId && shownDiscussionId.current === discussionId;
 
-  const isLoading = (needsFrontLoading && isFrontLoading) || isBackLoading;
+  // The first page can become required after the latest page has already been shown.
+  const isLoading = isBackLoading || (needsFrontLoading && isFrontLoading && !hasShownDiscussion);
+
+  useEffect(() => {
+    if (!isLoading) {
+      shownDiscussionId.current = discussionId;
+    }
+  }, [discussionId, isLoading]);
+
   const isLoadingMore = isFrontLoading || (size > 0 && !frontData?.[size - 1]);
   const isNotFound = error?.status === 404;
   const isRateLimited = error?.status === 429;
   const isLocked = backData?.discussion?.locked;
 
   const discussion: IDiscussionData = {
-    id: backData?.discussion?.id,
+    id: discussionId,
     url: backData?.discussion?.url,
     locked: backData?.discussion?.locked,
     reactions: backData?.discussion?.reactions,

@@ -8,6 +8,7 @@ configurations.
   - [`originsRegex`](#originsregex)
   - [`defaultCommentOrder`](#defaultcommentorder)
 - [`data-` attributes](#data--attributes)
+  - [Reuse an existing discussion](#reuse-an-existing-discussion)
   - [`data-strict`](#data-strict)
   - [`data-theme`](#data-theme)
 - [`<meta>` tags](#meta-tags)
@@ -88,6 +89,27 @@ Example `giscus.json`:
 
 Some of the `data-` attributes of the `<script>` tag may be used to further
 customize giscus.
+
+### Reuse an existing discussion
+
+If a theme or URL change affects how giscus finds a page's discussion, use
+the discussion number to keep the original comment thread.
+
+1. Open the original discussion on GitHub and copy the number after
+   `/discussions/` in its URL. For example, use `42` for
+   `https://github.com/OWNER/REPO/discussions/42`.
+2. In the page's giscus `<script>` tag, keep `data-repo` and `data-repo-id`
+   pointed at the repository that contains the discussion. Set
+   `data-mapping="number"` and `data-term="42"`, using the number you copied.
+   In the setup form, choose **Specific discussion number**.
+3. Preview the updated page before deploying. Follow the comment count link
+   in the widget and confirm it opens the original GitHub discussion.
+
+If you use a shared template, set the number separately for each page you
+want to reconnect. Number mapping looks up the discussion in its repository
+regardless of the page's title, meta tags, or URL. The discussion can stay
+in its current category. Number mapping requires an existing discussion and
+skips automatic discussion creation.
 
 ### `data-strict`
 

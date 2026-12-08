@@ -12,11 +12,11 @@
 - [Şahsi olarak barındırılabilir][self-hosting]! 🤳
 
 > **Not:**\
-> giscus hâlâ aktif olarak geliştiriliyor. GitHub da aktif olarak GitHub Discussions ve API'ını geliştiriyiror. Nitekim, giscus'ın özellikleri zamanla değişebilir veya bozulabilir.
+> giscus hâlâ aktif olarak geliştiriliyor. GitHub da aktif olarak GitHub Discussions ve API'sini geliştiriyor. Bu nedenle, giscus'un özellikleri zamanla değişebilir veya bozulabilir.
 
 ## Nasıl çalışır
 
-Giscus yüklendiğinde, [GitHub Discussions arama API'ı][search-api] kullanılarak seçilen bağlantı yöntemi (URL, `pathname`, `<title>`, vb.) ile uyuşan tartışma bulunur. Uyumlu tartışma bulunamazsa, giscus bot birisi yorum veya tepki bıraktığında otomatik olarak bir tartışma oluşturur.
+Giscus yüklendiğinde, [GitHub Discussions arama API'si][search-api] kullanılarak seçilen bağlantı yöntemi (URL, `pathname`, `<title>`, vb.) ile uyuşan tartışma bulunur. Uyumlu tartışma bulunamazsa, giscus bot birisi yorum veya tepki bıraktığında otomatik olarak bir tartışma oluşturur.
 
 Yorum yapmak için, ziyaretçiler [giscus uygulaması][giscus-app]nı [kendi adlarına yazmak][authorization] için GitHub OAuth üzerinden yetkilendirmeli. Alternatif olarak, ziyaretçiler direkt olarak GitHub Discussions üzerinden yorum yapabilirler. Yorumları GitHub üzerinden yönetebilirsiniz.
 
@@ -34,17 +34,17 @@ Yorum yapmak için, ziyaretçiler [giscus uygulaması][giscus-app]nı [kendi adl
 
 <!-- configuration -->
 
-Giscus'ı kullanıyorsanız, [GitHub'da yıldız 🌟 vermeyi][repo] ve [`giscus`][giscus-topic] başlığını [deponuza eklemeyi][topic-howto] düşünün! 🎉
+Giscus'u kullanıyorsanız, [GitHub'da yıldız 🌟 vermeyi][repo] ve [`giscus`][giscus-topic] başlığını [deponuza eklemeyi][topic-howto] düşünün! 🎉
 
 ## Gelişmiş kullanım
 
-[Gelişmiş kullanım rehberi][advanced-usage]ni takip ederek ek yapılandırmalar (bkz. belirli kaynaklara izin vermek) ekleyebilirsiniz.
+[Gelişmiş kullanım rehberi][advanced-usage]ni takip ederek ek yapılandırmalar (ör. belirli kaynaklara izin vermek) ekleyebilirsiniz.
 
-Giscus'ı React, Vue veya Svelte ile kullanmak için [giscus bileşen kütüphanesi][giscus-component]ne göz atın.
+Giscus'u React, Vue veya Svelte ile kullanmak için [giscus bileşen kütüphanesi][giscus-component]ne göz atın.
 
 ## Geçiş yapma
 
-Önceden GitHub Issues kullanan sistemler kullandıysanız (bkz. [utterances][utterances], [gitalk][gitalk]), [bu sorunları tartışmalara çevirebilirsiniz][convert]. Çevirdikten sonra, tartışma başlıklarıyla sayfa bağlantılarının doğru olduğundan emin olduktan sonra, giscus otomatik olarak tartışmaları kullanacaktır.
+Önceden GitHub Issues kullanan sistemler kullandıysanız (ör. [utterances][utterances], [gitalk][gitalk]), [bu sorunları tartışmalara çevirebilirsiniz][convert]. Çevirdikten sonra, tartışma başlıklarıyla sayfa bağlantılarının doğru olduğundan emin olduktan sonra, giscus otomatik olarak tartışmaları kullanacaktır.
 
 ## Giscus kullanan siteler
 
